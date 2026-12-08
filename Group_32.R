@@ -30,3 +30,41 @@ print(colSums(is.na(books)))
 
 cat("\nDuplicate records:\n")
 cat(sum(duplicated(books)), "\n")
+
+# Compare rating distributions between the two genres
+genre_summary <- books |>
+  group_by(Genre) |>
+  summarise(
+    n = n(),
+    mean_rating = mean(`User Rating`),
+    sd_rating = sd(`User Rating`),
+    median_rating = median(`User Rating`),
+    .groups = "drop"
+  )
+
+cat("\nRating summary by genre:\n")
+print(genre_summary)
+
+rating_boxplot <- ggplot(books, aes(x = Genre, y = `User Rating`, fill = Genre)) +
+  geom_boxplot(show.legend = FALSE) +
+  labs(
+    title = "Amazon Bestseller User Ratings by Genre",
+    x = "Book genre",
+    y = "User rating (stars)"
+  ) +
+  theme_minimal()
+
+rating_histogram <- ggplot(books, aes(x = `User Rating`, fill = Genre)) +
+  geom_histogram(binwidth = 0.1, color = "white") +
+  facet_wrap(~Genre) +
+  labs(
+    title = "Distribution of User Ratings by Genre",
+    x = "User rating (stars)",
+    y = "Number of books"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+dir.create("figures", showWarnings = FALSE)
+ggsave("figures/ratings_by_genre.png", rating_boxplot, width = 7, height = 5)
+ggsave("figures/rating_distribution_by_genre.png", rating_histogram, width = 7, height = 5)
