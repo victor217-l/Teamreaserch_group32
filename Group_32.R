@@ -68,3 +68,18 @@ rating_histogram <- ggplot(books, aes(x = `User Rating`, fill = Genre)) +
 dir.create("figures", showWarnings = FALSE)
 ggsave("figures/ratings_by_genre.png", rating_boxplot, width = 7, height = 5)
 ggsave("figures/rating_distribution_by_genre.png", rating_histogram, width = 7, height = 5)
+
+# Test whether mean ratings differ between Fiction and Non Fiction books
+cat("\nWelch two-sample t-test for mean user ratings by genre:\n")
+cat("H0: The mean user ratings are equal between genres.\n")
+cat("H1: The mean user ratings differ between genres.\n")
+
+rating_test <- t.test(`User Rating` ~ Genre, data = books)
+print(rating_test)
+
+decision <- if (rating_test$p.value < 0.05) {
+  "Reject H0 at the 0.05 significance level."
+} else {
+  "Do not reject H0 at the 0.05 significance level."
+}
+cat("\nConclusion:", decision, "\n")
