@@ -69,6 +69,10 @@ genre_summary <- book_level |>
 cat("\nRating summary by genre:\n")
 print(genre_summary)
 
+dir.create("results", showWarnings = FALSE)
+write_csv(genre_summary, "results/genre_rating_summary.csv")
+cat("\nSaved genre rating summary to results/genre_rating_summary.csv\n")
+
 rating_boxplot <- ggplot(book_level, aes(x = Genre, y = book_rating, fill = Genre)) +
   geom_boxplot(show.legend = FALSE) +
   labs(
