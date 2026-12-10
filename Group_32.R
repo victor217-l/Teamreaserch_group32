@@ -16,7 +16,7 @@ cat("Columns:", ncol(books), "\n")
 glimpse(books)
 
 # Check missing values
-cat("\nMissing Values:\n")
+cat("\n Missing Values: \n")
 print(colSums(is.na(books)))
 
 # Check duplicate records
