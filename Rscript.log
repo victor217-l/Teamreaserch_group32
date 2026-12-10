@@ -1,0 +1,75 @@
+-- Attaching core tidyverse packages ------------------------ tidyverse 2.0.0 --
+v dplyr     1.1.4     v readr     2.1.5
+v forcats   1.0.0     v stringr   1.5.1
+v ggplot2   3.4.4     v tibble    3.2.1
+v lubridate 1.9.3     v tidyr     1.3.1
+v purrr     1.0.2     
+-- Conflicts ------------------------------------------ tidyverse_conflicts() --
+x dplyr::filter() masks stats::filter()
+x dplyr::lag()    masks stats::lag()
+i Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Dataset dimensions:
+Rows: 550 
+Columns: 7 
+Rows: 550
+Columns: 7
+$ Name          <chr> "10-Day Green Smoothie Cleanse", "11/22/63: A Novel", "1~
+$ Author        <chr> "JJ Smith", "Stephen King", "Jordan B. Peterson", "Georg~
+$ `User Rating` <dbl> 4.7, 4.6, 4.7, 4.7, 4.8, 4.4, 4.7, 4.7, 4.7, 4.6, 4.6, 4~
+$ Reviews       <dbl> 17350, 2052, 18979, 21424, 7665, 12643, 19735, 19699, 59~
+$ Price         <dbl> 8, 22, 15, 6, 12, 11, 30, 15, 3, 8, 8, 2, 32, 5, 17, 4, ~
+$ Year          <dbl> 2016, 2011, 2018, 2017, 2019, 2011, 2014, 2017, 2018, 20~
+$ Genre         <chr> "Non Fiction", "Fiction", "Non Fiction", "Fiction", "Non~
+
+Missing values by column:
+       Name      Author User Rating     Reviews       Price        Year 
+          0           0           0           0           0           0 
+      Genre 
+          0 
+
+Exact duplicate records:
+0 
+
+Genre distribution in the original dataset:
+
+    Fiction Non Fiction 
+        240         310 
+
+Cleaning results:
+Original records: 550 
+Records after removing repeated book-year entries: 547 
+Unique book titles: 351 
+
+Unique books by genre:
+# A tibble: 2 x 2
+  Genre           n
+  <fct>       <int>
+1 Fiction       160
+2 Non Fiction   191
+
+Rating summary by genre:
+# A tibble: 2 x 5
+  Genre           n mean_rating sd_rating median_rating
+  <fct>       <int>       <dbl>     <dbl>         <dbl>
+1 Fiction       160        4.62     0.274           4.7
+2 Non Fiction   191        4.60     0.178           4.6
+
+Saved genre rating summary to results/genre_rating_summary.csv
+
+Welch two-sample t-test for mean book ratings by genre:
+H0: Mean book-level ratings are equal between genres.
+H1: Mean book-level ratings differ between genres.
+
+	Welch Two Sample t-test
+
+data:  book_rating by Genre
+t = 0.48616, df = 263.17, p-value = 0.6273
+alternative hypothesis: true difference in means between group Fiction and group Non Fiction is not equal to 0
+95 percent confidence interval:
+ -0.03739289  0.06191140
+sample estimates:
+    mean in group Fiction mean in group Non Fiction 
+                 4.615625                  4.603366 
+
+
+Conclusion: Do not reject H0 at the 0.05 significance level. 
