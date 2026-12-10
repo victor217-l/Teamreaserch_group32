@@ -28,39 +28,63 @@ glimpse(books)
 cat("\nMissing values by column:\n")
 print(colSums(is.na(books)))
 
-cat("\nDuplicate records:\n")
+# Report exact duplicate records and genre counts
+cat("\nExact duplicate records:\n")
 cat(sum(duplicated(books)), "\n")
 
-# Compare rating distributions between the two genres
-genre_summary <- books |>
+cat("\nGenre distribution in the original dataset:\n")
+print(table(books$Genre))
+
+# Keep one record per book and year, then give each unique title equal weight
+books_clean <- books |>
+  distinct(Name, Year, .keep_all = TRUE)
+
+book_level <- books_clean |>
+  group_by(Name, Genre) |>
+  summarise(
+    book_rating = mean(`User Rating`),
+    appearances = n(),
+    .groups = "drop"
+  ) |>
+  mutate(Genre = factor(Genre, levels = c("Fiction", "Non Fiction")))
+
+cat("\nCleaning results:\n")
+cat("Original records:", nrow(books), "\n")
+cat("Records after removing repeated book-year entries:", nrow(books_clean), "\n")
+cat("Unique book titles:", nrow(book_level), "\n")
+cat("\nUnique books by genre:\n")
+print(count(book_level, Genre))
+
+# Compare rating distributions across unique book titles
+genre_summary <- book_level |>
   group_by(Genre) |>
   summarise(
     n = n(),
-    mean_rating = mean(`User Rating`),
-    sd_rating = sd(`User Rating`),
-    median_rating = median(`User Rating`),
+    mean_rating = mean(book_rating),
+    sd_rating = sd(book_rating),
+    median_rating = median(book_rating),
     .groups = "drop"
   )
 
 cat("\nRating summary by genre:\n")
 print(genre_summary)
 
-rating_boxplot <- ggplot(books, aes(x = Genre, y = `User Rating`, fill = Genre)) +
+rating_boxplot <- ggplot(book_level, aes(x = Genre, y = book_rating, fill = Genre)) +
   geom_boxplot(show.legend = FALSE) +
   labs(
-    title = "Amazon Bestseller User Ratings by Genre",
+    title = "Average Amazon Bestseller Ratings by Genre",
     x = "Book genre",
-    y = "User rating (stars)"
+    y = "Mean user rating per book (stars)"
   ) +
   theme_minimal()
 
-rating_histogram <- ggplot(books, aes(x = `User Rating`, fill = Genre)) +
+rating_histogram <- ggplot(book_level, aes(x = book_rating, fill = Genre)) +
   geom_histogram(binwidth = 0.1, color = "white") +
   facet_wrap(~Genre) +
   labs(
-    title = "Distribution of User Ratings by Genre",
-    x = "User rating (stars)",
-    y = "Number of books"
+    title = "Distribution of Mean Book Ratings by Genre",
+    x = "Mean user rating per book (stars)",
+    y = "Number of unique books"
   ) +
   theme_minimal() +
   theme(legend.position = "none")
@@ -69,12 +93,12 @@ dir.create("figures", showWarnings = FALSE)
 ggsave("figures/ratings_by_genre.png", rating_boxplot, width = 7, height = 5)
 ggsave("figures/rating_distribution_by_genre.png", rating_histogram, width = 7, height = 5)
 
-# Test whether mean ratings differ between Fiction and Non Fiction books
-cat("\nWelch two-sample t-test for mean user ratings by genre:\n")
-cat("H0: The mean user ratings are equal between genres.\n")
-cat("H1: The mean user ratings differ between genres.\n")
+# Test whether mean book-level ratings differ between Fiction and Non Fiction
+cat("\nWelch two-sample t-test for mean book ratings by genre:\n")
+cat("H0: Mean book-level ratings are equal between genres.\n")
+cat("H1: Mean book-level ratings differ between genres.\n")
 
-rating_test <- t.test(`User Rating` ~ Genre, data = books)
+rating_test <- t.test(book_rating ~ Genre, data = book_level)
 print(rating_test)
 
 decision <- if (rating_test$p.value < 0.05) {
