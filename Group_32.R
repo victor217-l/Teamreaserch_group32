@@ -46,7 +46,7 @@ book_level <- book_level %>%
   mutate(
     Genre = factor(
       Genre,
-      levels = c("Fiction", "Non Fiction")
+      levels = c("Fiction","Non Fiction")
     )
   )
 
