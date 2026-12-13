@@ -160,3 +160,7 @@ cat("\nresults/final_statistical_results.csv\n")
 cat("\n============================================\n")
 cat("STATISTICAL ANALYSIS COMPLETED SUCCESSFULLY\n")
 cat("============================================\n")
+
+# Final statistical analysis completed.
+# Contributor: Chukwuemeka-Dike
+# Institution: University of Hertfordshire
