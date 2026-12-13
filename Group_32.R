@@ -126,3 +126,37 @@ wilcox_decision <- if (wilcox_test$p.value < 0.05) {
   "Do not reject H0 at the 0.05 significance level."
 }
 cat("\nWilcoxon conclusion:", wilcox_decision, "\n")
+
+
+# Create a summary of the statistical test results
+final_results <- data.frame(
+  Test = c("Independent Samples T-test", "Wilcoxon Rank-Sum Test"),
+  Statistic = c(
+    as.numeric(rating_test$statistic),
+    as.numeric(wilcox_test$statistic)
+  ),
+  P_Value = c(
+    rating_test$p.value,
+    wilcox_test$p.value
+  ),
+  Conclusion = c(
+    decision,
+    wilcox_decision
+  )
+)
+
+# Export final statistical results
+dir.create("results", showWarnings = FALSE)
+
+write.csv(
+  final_results,
+  "results/final_statistical_results.csv",
+  row.names = FALSE
+)
+
+cat("\nFinal statistical results saved successfully to:")
+cat("\nresults/final_statistical_results.csv\n")
+
+cat("\n============================================\n")
+cat("STATISTICAL ANALYSIS COMPLETED SUCCESSFULLY\n")
+cat("============================================\n")

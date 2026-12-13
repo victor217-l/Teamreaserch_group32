@@ -1,0 +1,3 @@
+"Test","Statistic","P_Value","Conclusion"
+"Independent Samples T-test",0.486156400218511,0.627260845898444,"Do not reject H0 at the 0.05 significance level."
+"Wilcoxon Rank-Sum Test",17478,0.0185385808077747,"Reject H0 at the 0.05 significance level."
