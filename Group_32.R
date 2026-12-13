@@ -111,3 +111,18 @@ decision <- if (rating_test$p.value < 0.05) {
   "Do not reject H0 at the 0.05 significance level."
 }
 cat("\nConclusion:", decision, "\n")
+
+# Robustness check: Wilcoxon rank-sum test (does not assume normality)
+cat("\nWilcoxon rank-sum test for book ratings by genre:\n")
+cat("H0: Rating distributions are the same in both genres.\n")
+cat("H1: Rating distributions differ between genres.\n")
+
+wilcox_test <- wilcox.test(book_rating ~ Genre, data = book_level, exact = FALSE)
+print(wilcox_test)
+
+wilcox_decision <- if (wilcox_test$p.value < 0.05) {
+  "Reject H0 at the 0.05 significance level."
+} else {
+  "Do not reject H0 at the 0.05 significance level."
+}
+cat("\nWilcoxon conclusion:", wilcox_decision, "\n")
